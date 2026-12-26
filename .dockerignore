@@ -1,0 +1,16 @@
+.git/
+.gitignore
+android/
+*.apk
+*.idsig
+*.png
+*.patch
+*.tar
+*.tar.gz
+*.zip
+files/
+config/
+client.sh
+start.sh
+__pycache__/
+*.pyc

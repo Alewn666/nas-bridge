@@ -1,0 +1,9 @@
+
+.env
+server/config.json
+server/data/
+android/build/
+android/debug.keystore
+*.tar
+*.tar.gz
+__pycache__/

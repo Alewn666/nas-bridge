@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f6feb">
+<title>NAS 下载管理</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="logo">⇩</span><div><b>NAS 下载管理</b><small>nas-bridge · 9191</small></div></div>
+  <span id="status" class="pill off">未连接</span>
+</header>
+
+<section class="card setup" id="setup">
+  <div class="card-title">连接下载器</div>
+  <label>服务器地址<input id="base" type="url" placeholder="http://192.168.1.10:9191" autocomplete="off"></label>
+  <label>管理口令<input id="token" type="password" placeholder="启动服务时打印的口令" autocomplete="off"></label>
+  <div class="row">
+    <button id="btnConnect" class="primary">连接</button>
+    <button id="btnToggleToken" class="ghost">显示口令</button>
+  </div>
+  <p class="hint">地址填 NAS 的 IP 或域名；在公网使用时建议配合反向代理与 HTTPS。</p>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button class="active" data-tab="files">文件</button>
+  <button data-tab="allowed">已允许 <span id="allowCount" class="badge">0</span></button>
+  <button data-tab="links">链接</button>
+  <button data-tab="log">日志</button>
+</nav>
+
+<main>
+  <section class="panel active" id="tab-files">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="搜索文件名…">
+      <button id="btnRefresh" class="ghost">刷新</button>
+    </div>
+    <p class="hint" id="rootHint">根目录：—</p>
+    <div id="fileList" class="list"></div>
+  </section>
+
+  <section class="panel" id="tab-allowed">
+    <p class="hint">勾选的文件才会出现在 <code>/api/files</code> 清单里，下载方只能拿到这些文件的链接。</p>
+    <div id="allowedList" class="list"></div>
+  </section>
+
+  <section class="panel" id="tab-links">
+    <div class="card" style="margin:0 0 12px">
+      <div class="card-title">生成临时链接</div>
+      <label>选择文件<select id="tempPath"></select></label>
+      <div class="row">
+        <label style="flex:1;min-width:120px">有效期（小时，0 = 不过期）<input id="tempHours" type="number" value="24" min="0"></label>
+        <label style="flex:1;min-width:120px">下载次数（0 = 不限）<input id="tempUses" type="number" value="5" min="0"></label>
+      </div>
+      <button id="btnTemp" class="primary">生成并复制链接</button>
+    </div>
+    <p class="hint">长期链接随白名单自动创建；临时链接可设置有效期与下载次数。</p>
+    <div id="linkList" class="list"></div>
+  </section>
+
+  <section class="panel" id="tab-log">
+    <p class="hint">最近 40 条下载记录。</p>
+    <div id="logList" class="list"></div>
+  </section>
+</main>
+
+<section class="card advanced">
+  <details>
+    <summary>高级设置</summary>
+    <label>NAS 文件根目录<input id="newRoot" type="text" placeholder="/vol1/share"></label>
+    <button id="btnRoot" class="ghost">修改根目录（会清空白名单）</button>
+    <p class="hint">路径是<strong>下载器所在机器</strong>上的绝对路径，例如飞牛的 <code>/vol1/1000/share</code>。</p>
+  </details>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
